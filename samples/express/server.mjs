@@ -426,6 +426,18 @@ const connectApi = {
     );
     return upstreamJson(r, "chat with chatbot");
   },
+
+  async presentation({ avatar_id, message }, credential) {
+    const r = await callUpstream(
+      "/api/v1/connect/presentation",
+      {
+        method: "POST",
+        body: JSON.stringify({ avatar_id, message }),
+      },
+      credential,
+    );
+    return upstreamJson(r, "presentation motions");
+  },
 };
 
 // Select implementation at boot: mock (internal dev only) or real upstream.
@@ -756,6 +768,88 @@ app.use(
   },
 );
 app.use(express.json());
+
+// ECHO - ElevenLabs voice integration
+app.post("/api/elevenlabs/tts", async (req, res) => {
+  try {
+    const { text } = req.body ?? {};
+    const apiKey = process.env.ELEVENLABS_API_KEY;
+    const voiceId = process.env.ELEVENLABS_VOICE_ID;
+    const modelId =
+      process.env.ELEVENLABS_MODEL_ID || "eleven_flash_v2_5";
+
+    if (!apiKey || !voiceId) {
+      return res.status(500).json({
+        error: "ElevenLabs credentials missing"
+      });
+    }
+
+    if (typeof text !== "string" ||
+        !text.trim() || text.length > 3000) {
+      return res.status(400).json({
+        error: "Invalid text"
+      });
+    }
+
+    const startedAt = performance.now();
+    const response = await fetch(
+      `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}?output_format=mp3_44100_128`,
+      {
+        method: "POST",
+        headers: {
+          "xi-api-key": apiKey,
+          "Content-Type": "application/json",
+          "Accept": "audio/mpeg"
+        },
+        body: JSON.stringify({
+          text,
+          model_id: modelId,
+          voice_settings: {
+            stability: 0.45,
+            similarity_boost: 0.75
+          }
+        }),
+        signal: AbortSignal.timeout(12000)
+      }
+    );
+
+    if (!response.ok) {
+      console.error("ElevenLabs error:", response.status);
+      return res.status(502).json({
+        error: `ElevenLabs returned ${response.status}`
+      });
+    }
+
+    const audio = Buffer.from(await response.arrayBuffer());
+
+    console.log(`ECHO TTS completed in ${Math.round(performance.now() - startedAt)}ms`);
+
+    res.set("Content-Type", "audio/mpeg");
+    res.set("Cache-Control", "no-store");
+    res.send(audio);
+
+  } catch (error) {
+    console.error("ECHO TTS:", error.message);
+    res.status(502).json({
+      error: "Voice generation failed"
+    });
+  }
+});
+
+// BYO-TTS motion preparation. The browser never receives the secret key.
+app.post("/api/presentation", async (req, res) => {
+  try {
+    const { avatar_id: avatarId, message } = req.body ?? {};
+    if (typeof avatarId !== "string" || !avatarId || typeof message !== "string" || !message.trim() || message.length > 3000) {
+      res.status(400).json({ error: "Invalid presentation request" });
+      return;
+    }
+    res.json(await api.presentation({ avatar_id: avatarId, message }, CONNECT_SECRET_KEY));
+  } catch (error) {
+    console.error("ECHO presentation:", error.message);
+    res.status(error.status ?? 502).json({ error: "Motion preparation failed" });
+  }
+});
 
 /**
  * Wrap a route handler so any thrown error (an upstream failure surfaced by

@@ -56,6 +56,42 @@ A text box is anonymous. A face is a brand. Perxona Connect Kit is the fastest w
 `<sv-presenter>` web component into any page, connect it to a Perxona chatbot or to the LLM you already use, and call
 `present()`. Your agent now has a face and a voice.
 
+## ECHO — The AI That Knows Your Story
+
+This repository's main product experience is **ECHO**: a cozy, voice-first AI companion built on top of Perxona Connect.
+
+<p align="center">
+  <img src="https://img.shields.io/badge/AI%20companion-7c6cff?style=for-the-badge&logo=sparkles&logoColor=white" alt="AI companion" />
+  <img src="https://img.shields.io/badge/Voice%20first-76e5dd?style=for-the-badge&logo=googleassistant&logoColor=081018" alt="Voice first" />
+  <img src="https://img.shields.io/badge/Responsive-mobile%20ready-111629?style=for-the-badge&logo=responsive&logoColor=white" alt="Responsive" />
+  <img src="https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
+</p>
+
+ECHO provides signup and login, profile context, persistent browser conversation memory, proactive session greetings,
+voice input, ElevenLabs voice output, quiet mode, and a full-screen animated avatar interface. The current experience is
+optimized for Chrome, Edge, Brave, and other Chromium-based browsers.
+
+### ECHO architecture
+
+```text
+Browser UI → Express server → Perxona chatbot API
+     ↓              ↓
+Microphone     ElevenLabs TTS → Perxona avatar presentation
+     ↓
+Browser-local account and conversation memory
+```
+
+The ECHO application lives in [`samples/express/public/demos/embed/`](samples/express/public/demos/embed/):
+
+| File | Responsibility |
+| --- | --- |
+| `index.html` | Authentication, profile, avatar, and floating UI structure |
+| `style.css` | Full-screen responsive visual system and mobile layout |
+| `app.js` | Account flow, browser memory, voice input, chat, TTS, and avatar control |
+| `server.mjs` | Secure API proxy, chatbot access, TTS, and presentation routes |
+
+> ECHO memory is currently stored in browser `localStorage`, isolated by account email. It does not yet sync across devices and the local account flow is not production-grade authentication.
+
 ## How it works
 
 <picture>
@@ -319,5 +355,40 @@ credentials (see [`samples/express/README.md`](samples/express/README.md#getting
 open the organization management page, review **Subscription**, then top up credits or upgrade the plan.
 
 </details>
+
+## Push ECHO to GitHub and Vercel
+
+From the repository root, commit and push the project:
+
+```powershell
+cd C:\Projects\echo-ai-companion
+git add .
+git commit -m "Prepare ECHO for deployment"
+git push origin main
+```
+
+If this is the first push, connect the empty GitHub repository first:
+
+```powershell
+git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+git branch -M main
+git push -u origin main
+```
+
+Then import the repository in [Vercel](https://vercel.com) with these settings:
+
+```text
+Root Directory: samples/express
+Framework Preset: Other
+Build Command: blank
+Output Directory: blank
+Install Command: npm install
+```
+
+Add the values from `samples/express/.env` as Vercel environment variables. Never upload `.env`,
+`PERXONA_CONNECT_SECRET_KEY`, or `ELEVENLABS_API_KEY` to GitHub. The live ECHO page is:
+`https://YOUR_PROJECT.vercel.app/demos/embed/`.
+
+Every later push to the connected branch triggers a new Vercel deployment.
 
 <sub>Licensed under [Apache 2.0](LICENSE).</sub>

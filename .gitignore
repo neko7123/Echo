@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.vercel/
+
+# Local test and editor backup artifacts
+samples/express/echo-test.mp3
+samples/express/public/demos/embed/*.bak
+samples/express/public/demos/embed/*.before-*
+samples/express/public/demos/embed/*.voice-backup

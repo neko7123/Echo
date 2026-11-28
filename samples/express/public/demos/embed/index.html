@@ -3,98 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Embed | Perxona Connect Kit</title>
+    <meta name="theme-color" content="#080b16" />
+    <title>ECHO — The AI That Knows Your Story</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <!-- Deliberately shaped like a real product page, not a control panel:
-         the point of this demo is what the avatar looks like *inside someone
-         else's site*. Everything outside .avatar-slot is filler copy, and
-         nothing anywhere on the page mentions configuration — see the README
-         for why, and the console for what went wrong when it does. -->
-    <header class="site-header">
-      <a class="logo" href="/">◆ XRSPACE</a>
-      <nav>
-        <a href="#">Products</a><a href="#">Pricing</a><a href="#">Docs</a>
-      </nav>
-    </header>
+    <div class="noise" aria-hidden="true"></div>
 
-    <main class="page">
-      <section class="hero">
-        <p class="eyebrow">Virtual humans for your product</p>
-        <h1>Everything your team needs, in one place.</h1>
-        <p class="lede">
-          Build, deploy and scale lifelike avatars that speak, listen and
-          respond — on your site, in your app, wherever your customers already
-          are. Ask ours anything.
-        </p>
-        <div class="cta-row">
-          <!-- Filler chrome only — see the header comment above. Marked
-               inert rather than left to look clickable: aria-disabled plus a
-               title tooltip, not the disabled attribute, so the tooltip
-               still shows on hover in every browser. -->
-          <button
-            class="cta"
-            aria-disabled="true"
-            title="Demo placeholder — not wired to anything"
-          >
-            Start free trial
-          </button>
-          <button
-            class="cta secondary"
-            aria-disabled="true"
-            title="Demo placeholder — not wired to anything"
-          >
-            Book a demo
-          </button>
-        </div>
-      </section>
+    <section id="auth-screen" class="auth-screen">
+      <div class="auth-copy">
+        <a class="brand" href="/demos/embed/">ECHO<span>•</span></a>
+        <p class="eyebrow">A companion for the chapters ahead</p>
+        <h1>The AI that<br /><em>knows your story.</em></h1>
+        <p class="hero-copy">A thoughtful, expressive companion that remembers what matters and keeps the conversation moving.</p>
+        <div class="story-points"><span><b>01</b> Remember what matters</span><span><b>02</b> Talk things through</span><span><b>03</b> Keep moving forward</span></div>
+      </div>
+      <div class="auth-card">
+        <div class="auth-card-heading"><div class="orb orb-small"></div><p class="eyebrow">Your private space</p><h2 id="auth-title">Welcome back</h2><p id="auth-subtitle">Sign in to continue your story with ECHO.</p></div>
+        <div class="auth-tabs" role="tablist"><button id="login-tab" class="tab is-active" type="button">Log in</button><button id="signup-tab" class="tab" type="button">Create account</button></div>
+        <form id="login-form" class="auth-form"><label>Email<input id="login-email" type="email" autocomplete="email" required placeholder="you@example.com" /></label><label>Password<input id="login-password" type="password" autocomplete="current-password" required placeholder="Your password" /></label><p id="login-error" class="form-error" role="alert"></p><button class="primary-button" type="submit">Enter ECHO <span>→</span></button></form>
+        <form id="signup-form" class="auth-form" hidden><label>Your name<input id="signup-name" type="text" autocomplete="name" required placeholder="What should ECHO call you?" /></label><label>Email<input id="signup-email" type="email" autocomplete="email" required placeholder="you@example.com" /></label><label>Password<input id="signup-password" type="password" autocomplete="new-password" minlength="6" required placeholder="At least 6 characters" /></label><p id="signup-error" class="form-error" role="alert"></p><button class="primary-button" type="submit">Begin your story <span>→</span></button></form>
+        <p class="prototype-note">Prototype account · stored locally in this browser</p>
+      </div>
+    </section>
 
-      <!-- ── The embedded avatar ──────────────────────────────────────── -->
-      <aside class="avatar-slot">
-        <div id="stage" class="stage">
-          <sv-presenter></sv-presenter>
-          <!-- Removed on PRESENTER_STATUS: Ready. Without it the slot is a
-               black rectangle for as long as the engine and avatar take to
-               load, which reads as broken rather than as loading. -->
-          <div id="stage-loading" class="stage-loading" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
-          <!-- Shown instead, in the same slot, when start() rejects for any
-               reason (bad config, an unreachable presenter engine, no
-               chatbot yet) or the stage fails. Nothing has been said yet, so
-               trying again is a plain reload: href="". Fixed and non-technical, same as the
-               subscription-issue chat message — the actual reason still goes
-               only to console.error. See app.js and the README. -->
-          <div id="stage-failure" class="stage-error" hidden>
-            <p id="stage-error"></p>
-            <a class="send-btn" href="">Try again</a>
-          </div>
-        </div>
+    <section id="setup-screen" class="setup-screen" hidden>
+      <div class="setup-card"><div class="step-mark">02 <span>/ 02</span></div><p class="eyebrow">A little context goes a long way</p><h1>Tell ECHO what chapter<br /><em>you’re in right now.</em></h1><p class="setup-copy">This helps your first conversation feel like it starts somewhere real. You can change it later.</p><form id="profile-form" class="profile-form"><label>What do you do?<input id="profile-role" type="text" required placeholder="Designer, founder, student, curious human…" /></label><label>What’s on your mind lately?<textarea id="profile-bio" rows="4" placeholder="A goal, a question, something you’re figuring out…"></textarea></label><div class="setup-actions"><button id="back-to-login" class="text-button" type="button">Back</button><button class="primary-button" type="submit">Meet ECHO <span>→</span></button></div></form></div>
+    </section>
 
-        <!-- Hidden until PRESENTER_STATUS reports Ready. There is no separate
-             "enable audio" control: autoplay policy needs a user gesture, and
-             sending the first message is one — see app.js. -->
-        <div id="chat" class="chat" hidden>
-          <ul id="chat-log" class="chat-log"></ul>
-          <form id="chat-form" class="chat-form">
-            <input
-              id="chat-input"
-              class="chat-input"
-              type="text"
-              autocomplete="off"
-              placeholder="Ask me anything…"
-              aria-label="Message"
-            />
-            <button id="send-btn" class="send-btn" type="submit">Send</button>
-          </form>
-        </div>
-        <!-- Nothing else lives here. This page is a product site, and a
-             product site does not explain its own configuration to visitors:
-             when the widget cannot start, #stage-error says so in one fixed
-             sentence and the reason goes to the console. See the README. -->
-      </aside>
-    </main>
+    <section id="app-screen" class="app-screen" hidden>
+      <div id="stage" class="stage"><sv-presenter></sv-presenter><div id="stage-loading" class="stage-loading"><span></span><span></span><span></span><small>Waking ECHO</small></div><div id="stage-failure" class="stage-error" hidden><p id="stage-error"></p><a class="send-btn" href="">Try again</a></div></div>
+      <header class="floating-header"><a class="brand" href="/demos/embed/">ECHO<span>•</span></a><div class="header-actions"><span class="stage-label"><span class="status-dot"></span><span id="stage-status">Connecting</span></span><div class="profile-menu-wrap"><button id="profile-btn" class="profile-button" type="button" aria-expanded="false" aria-controls="profile-menu"><span id="profile-initials">E</span></button><div id="profile-menu" class="profile-menu" hidden><div class="profile-menu-user"><strong id="profile-menu-name">ECHO user</strong><small id="profile-menu-email"></small></div><button id="edit-profile-btn" type="button">Edit profile</button><button id="clear-memory-btn" type="button">Clear memory</button><button id="logout-btn" type="button">Log out</button></div></div></div></header>
+      <div id="chat" class="floating-conversation" hidden><ul id="chat-log" class="chat-log" aria-live="polite"></ul></div>
+      <div class="floating-controls"><button id="stop-btn" class="round-button" type="button" title="Stop speaking">■</button><div class="voice-dock"><button id="mic-btn" class="mic-button" type="button" aria-label="Start speaking"><span class="mic-icon">⌕</span></button><div><strong id="voice-status">Tap to speak</strong><small id="voice-hint">ECHO is listening when you are ready</small></div></div></div>
+      <form id="chat-form" class="hidden-chat-form"><input id="chat-input" type="text" tabindex="-1" aria-hidden="true" /><button id="send-btn" type="submit" tabindex="-1">Send</button></form>
+      <div id="profile-modal" class="profile-modal" hidden><div class="profile-dialog" role="dialog" aria-modal="true" aria-labelledby="profile-dialog-title"><div class="profile-dialog-heading"><div><p class="eyebrow">Your profile</p><h2 id="profile-dialog-title">Edit your context</h2></div><button id="close-profile-btn" class="profile-close" type="button" aria-label="Close profile">×</button></div><form id="edit-profile-form" class="profile-edit-form"><label>Name<input id="edit-profile-name" type="text" required /></label><label>What do you do?<input id="edit-profile-role" type="text" required /></label><label>What’s on your mind lately?<textarea id="edit-profile-bio" rows="4" placeholder="A goal, a question, something you’re figuring out…"></textarea></label><div class="profile-edit-actions"><button id="cancel-profile-btn" class="text-button" type="button">Cancel</button><button class="primary-button" type="submit">Save profile <span>✓</span></button></div></form></div></div>
+    </section>
 
     <script type="module" src="app.js"></script>
   </body>

@@ -285,6 +285,8 @@ Connect API keys and an `ADMIN_TOKEN`, and deploys. On Vercel, `PERXONA_API_BASE
 `PRESENTER_URL` to the engine of that region; set `PERXONA_API_BASE_URL` in the project's environment variables if your
 account is in another region. Every other optional value from
 `.env.example` (`DEMO_FIXED_*`, `LLM_*`, `PRESENTER_URL`) can be added there too; redeploy after changing any of them.
+For ECHO's spoken replies, also add `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, and optionally
+`ELEVENLABS_MODEL_ID` (defaults to `eleven_flash_v2_5`).
 
 When the deploy finishes, open the project's own domain (`<project>.vercel.app`, listed under Domains), not the
 per-deployment link with a hash in it: Vercel puts a sign-in wall on those by default, so visitors would only see
@@ -502,7 +504,8 @@ You've integrated the kit correctly when:
 - **Sample, not production.** It demonstrates the happy path; it is not hardened, scaled, or feature-complete versus the full
   SDK.
 - **Shared credential model.** Every browser hitting this server shares one Connect identity (the `.env` service account) —
-  there is no per-user login or per-user isolation. Fine for demos and hackathons; not a multi-tenant auth design.
+  ECHO's profile and conversation memory are stored per email in that browser's local storage; this is a prototype account flow,
+  not production authentication or server-side multi-tenant storage.
 - **Mock mode is catalog-only.** It supplies fake catalog data but cannot emulate the presenter’s direct Connect API calls, so
   Launch and playback are disabled until live credentials are configured.
 - **LLM chat is opt-in.** `POST /api/chat` returns `501` until you set `LLM_API_KEY`; Studio disables its own-LLM source
