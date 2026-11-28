@@ -275,7 +275,7 @@ is the message you send. Mock mode supports catalog browsing only; it can drive 
 
 ### Deploy to Vercel
 
-The sample runs on Vercel with `api/[...path].mjs` as its catch-all Node Function entry point. That entry point exports the
+The sample runs on Vercel with `index.mjs` as its Express Function entry point. That entry point exports the
 Express app from `server.mjs`; Vercel serves `public/` as static content and injects the environment variables you give it,
 so there is no `.env` file to manage in production.
 
