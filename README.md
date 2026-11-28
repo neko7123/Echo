@@ -379,7 +379,7 @@ Then import the repository in [Vercel](https://vercel.com) with these settings:
 
 ```text
 Root Directory: samples/express
-Framework Preset: Other
+Framework Preset: Express
 Build Command: blank
 Output Directory: blank
 Install Command: npm install

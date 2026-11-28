@@ -39,6 +39,7 @@ const PRESENTER_UNAVAILABLE_REPLY = "ECHO isnâ€™t available right now. Plea
 const SAFE_GREETING = "Hi, I'm ECHO. I'm here whenever you want to think out loud.";
 const SAFE_FAILURE_REPLY = "Sorry - I couldn't reach the assistant just then.";
 const SAFE_VOICE_FAILURE_REPLY = "I have your reply ready, but voice playback is unavailable right now.";
+const SAFE_PRESENTER_UNAVAILABLE_REPLY = "ECHO isn't available right now. Please try again soon.";
 function normalizeConversationTurns(turns) {
   const normalized = [];
   for (const turn of turns) {
@@ -229,7 +230,7 @@ function openProfileEditor() {
 function showStageError(reason) {
   $("#stage-loading")?.remove();
   const stageError = $("#stage-error");
-  stageError.textContent = PRESENTER_UNAVAILABLE_REPLY;
+  stageError.textContent = SAFE_PRESENTER_UNAVAILABLE_REPLY;
   stageError.parentElement.hidden = false;
   $("#stage-status").textContent = "Offline";
   console.error(`ECHO: ${reason}`);
