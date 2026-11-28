@@ -275,8 +275,9 @@ is the message you send. Mock mode supports catalog browsing only; it can drive 
 
 ### Deploy to Vercel
 
-The sample runs unchanged as one Vercel Function: Vercel detects Express in `server.mjs` (which exports the app), serves
-`public/` from its CDN, and injects the environment variables you give it, so there is no `.env` file to manage.
+The sample runs on Vercel with `api/[...path].mjs` as its catch-all Node Function entry point. That entry point exports the
+Express app from `server.mjs`; Vercel serves `public/` as static content and injects the environment variables you give it,
+so there is no `.env` file to manage in production.
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FXRSPACE-Inc%2Fperxona-connect-kit&root-directory=samples%2Fexpress&project-name=perxona-connect-kit&repository-name=perxona-connect-kit&env=PERXONA_CONNECT_SECRET_KEY%2CPERXONA_CONNECT_PUBLISHABLE_KEY%2CADMIN_TOKEN&envDescription=Two%20Connect%20API%20keys%20from%20the%20Perxona%20Console%3A%20open%20the%20avatar%20menu%20%28top%20right%29%2C%20then%20Management%2C%20Integration%2C%20Connect%20API%20keys.%20Leave%20the%20secret%20key%27s%20domain%20list%20empty.%20ADMIN_TOKEN%20is%20a%20random%20value%20of%20at%20least%2032%20characters%20%28openssl%20rand%20-hex%2032%29%3A%20you%20enter%20it%20in%20the%20deployed%20Studio%20to%20create%20and%20edit%20chatbots.&envLink=https%3A%2F%2Fgithub.com%2FXRSPACE-Inc%2Fperxona-connect-kit%2Fblob%2Fmain%2Fsamples%2Fexpress%2FREADME.md%23getting-a-connect-account&demo-title=Perxona%20Connect%20Kit&demo-description=A%20talking%203D%20AI%20avatar%20with%20lip-sync%20in%20your%20web%20app%2C%20with%20the%20Studio%2C%20Embed%20and%20InterviewCoach%20demos.)
 
